@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherNow - City Weather Dashboard</title>
+  <!-- Connects HTML to your CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="dashboard">
+    <!-- 1. Search Bar -->
+    <form class="search-form">
+      <label for="city-input" class="visually-hidden">Search City</label>
+      <input 
+        type="text" 
+        id="city-input" 
+        placeholder="Enter city name (e.g., Mumbai)..." 
+        aria-label="Search for a city"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- 2. Current Weather Card -->
+    <section class="current-weather-card">
+      <div class="weather-header">
+        <h1 class="city-name">Mumbai, India</h1>
+        <p class="weather-condition">Partly Cloudy</p>
+      </div>
+      
+      <div class="weather-main">
+        <span class="weather-icon" role="img" aria-label="Partly Cloudy">⛅</span>
+        <span class="current-temp">29°C</span>
+      </div>
+
+      <div class="weather-details">
+        <div class="detail-item">
+          <span class="label">Wind Speed</span>
+          <span class="value wind-speed">14 km/h</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Humidity</span>
+          <span class="value humidity">68%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 7-Day Forecast Cards -->
+    <section class="forecast-section">
+      <h2>7-Day Forecast</h2>
+      <div class="forecast-row">
+        
+        <div class="forecast-card">
+          <p class="day">Mon</p>
+          <span class="icon">☀️</span>
+          <p class="temps"><strong>31°</strong> / 24°</p>
+        </div>
+
+        <div class="forecast-card">
+          <p class="day">Tue</p>
+          <span class="icon">⛅</span>
+          <p class="temps"><strong>30°</strong> / 23°</p>
+        </div>
+
+        <div class="forecast-card">
+          <p class="day">Wed</p>
+          <span class="icon">🌧️</span>
+          <p class="temps"><strong>27°</strong> / 22°</p>
+        </div>
+
+        <div class="forecast-card">
+          <p class="day">Thu</p>
+          <span class="icon">⛈️</span>
+          <p class="temps"><strong>26°</strong> / 21°</p>
+        </div>
+
+        <div class="forecast-card">
+          <p class="day">Fri</p>
+          <span class="icon">🌤️</span>
+          <p class="temps"><strong>29°</strong> / 23°</p>
+        </div>
+
+        <div class="forecast-card">
+          <p class="day">Sat</p>
+          <span class="icon">☀️</span>
+          <p class="temps"><strong>32°</strong> / 25°</p>
+        </div>
+
+        <div class="forecast-card">
+          <p class="day">Sun</p>
+          <span class="icon">☀️</span>
+          <p class="temps"><strong>33°</strong> / 25°</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
