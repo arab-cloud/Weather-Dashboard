@@ -1,57 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WeatherNow - City Weather Dashboard</title>
-  <!-- Connects HTML to your CSS file -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="app-container">
+    <header>
+      <h1>⛅ WeatherNow</h1>
+      <button id="unit-toggle" class="btn-secondary">Switch to °F</button>
+    </header>
 
-  <main class="dashboard">
-    <!-- 1. Search Bar -->
-    <form class="search-form">
-      <label for="city-input" class="visually-hidden">Search City</label>
-      <input 
-        type="text" 
-        id="city-input" 
-        placeholder="Enter city name (e.g., Mumbai)..." 
-        aria-label="Search for a city"
-      >
-      <button type="submit">Search</button>
+    <form id="search-form" class="search-box">
+      <input type="text" id="city-input" placeholder="Enter city name (e.g., Pune, Mumbai)..." required />
+      <button type="submit" id="search-btn" class="btn-primary">Search</button>
+      <button type="button" id="location-btn" class="btn-secondary" title="Use my location">📍</button>
     </form>
 
-    <!-- 2. Current Weather Card -->
-    <section class="current-weather-card">
-      <div class="weather-header">
-        <h1 class="city-name">Mumbai, India</h1>
-        <p class="weather-condition">Partly Cloudy</p>
-      </div>
-      
-      <div class="weather-main">
-        <span class="weather-icon" role="img" aria-label="Partly Cloudy">⛅</span>
-        <span class="current-temp">29°C</span>
-      </div>
+    <!-- Loading aur Error messages yahan dikhenge -->
+    <p id="status-message" class="status-msg"></p>
 
-      <div class="weather-details">
-        <div class="detail-item">
-          <span class="label">Wind Speed</span>
-          <span class="value wind-speed">14 km/h</span>
+    <!-- Main Weather Dashboard -->
+    <main id="weather-container" style="display: none;">
+      <section class="current-weather card">
+        <div class="city-info">
+          <h2 id="city-name">Pune, India</h2>
+          <p id="current-date">--</p>
         </div>
-        <div class="detail-item">
-          <span class="label">Humidity</span>
-          <span class="value humidity">68%</span>
+        <div class="temp-box">
+          <span id="weather-emoji" class="big-emoji">☀️</span>
+          <span id="current-temp" class="big-temp">30°C</span>
         </div>
-      </div>
-    </section>
+        <div class="extra-details">
+          <div>💧 Humidity: <strong id="humidity">40%</strong></div>
+          <div>💨 Wind: <strong id="wind-speed">7.3 km/h</strong></div>
+        </div>
+      </section>
 
-    <!-- 3. 7-Day Forecast Cards -->
-    <section class="forecast-section">
-      <h2>7-Day Forecast</h2>
-      <div class="forecast-row"></div>
-    </section>
-  </main>
+      <section class="forecast-section">
+        <h3>7-Day Forecast</h3>
+        <div id="forecast-container" class="forecast-grid">
+          <!-- 7 din ke cards JS se yahan aayenge -->
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script src="script.js"></script>
 </body>
